@@ -35,7 +35,7 @@ textarea{font:18px/1.5 "Zen Kaku Gothic New",sans-serif;width:100%;min-height:84
 details{border-top:1px solid var(--line);padding-block:10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details>div{display:grid;gap:12px;padding-bottom:8px}
 label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px}label.ck input{width:20px;height:20px;accent-color:var(--field)}.gr{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
 </style></head><body><main id="app"></main><audio id="au" preload="auto"></audio><audio id="cl" preload="auto"></audio>
-<script src="bai.js?v=122"></script>
+<script src="bai.js?v=123"></script>
 <script>
 // Trình duyệt giữ bản cũ tới 10 phút: hỏi thẳng máy chủ, có bản mới thì tải lại (chỉ khi đang ở trang danh sách).
 (()=>{
@@ -127,6 +127,7 @@ function speakView(){if(X.end)return `<div class="ex" style="text-align:center;j
  ${you?'<div class="bar"><i id="gap"></i></div>':''}<p id="xm" role="status" style="min-height:24px">${you&&hide?'Nói to trước, rồi mở câu mẫu.':''}</p>
  <div class="row">${hide?'<button data-a="open">Mở câu mẫu</button>':'<button class="alt" data-a="hear">Nghe câu mẫu</button><button data-a="step">Câu tiếp</button>'}${you&&!hide?`<button class="alt" data-a="kho" aria-pressed="${kh}">${kh?'Đã ghi để ôn':'Cần luyện thêm'}</button>`:''}</div>
  ${you&&SR?`<div class="gr"><div class="row"><button class="alt" id="mic" data-a="mic" aria-pressed="false">${ic.mic}Bấm để nói</button></div><p id="mr" role="status">${X.kq||'<span class="soft small">Máy nghe câu bạn nói rồi so với câu mẫu. Trình duyệt gửi giọng nói đi để nhận chữ, app không lưu lại.</span>'}</p></div>`:''}
+ ${you&&!SR?`<p class="gr small">${self===top?'Trình duyệt này không có nút nói. Bạn mở link bằng Chrome hoặc Safari để bấm nói và so với câu mẫu.':`<span>Nút bấm để nói có ở bản trên web: <a href="https://minhnguyen41183.github.io/tieng-nhat-ke-toan/#bai-${n}" target="_blank" rel="noopener">mở bài ${n} để luyện nói</a>.</span>`}</p>`:''}
  ${you?`<details ${X.box?'open':''} id="chk"><summary>${SR?'Nút nói không chạy? Dùng micro bàn phím':'Kiểm tra bằng micro bàn phím'}</summary><div><p class="soft small">Đổi bàn phím điện thoại sang tiếng Nhật, chạm vào ô, bấm micro trên bàn phím rồi nói. Phần này so chữ máy nghe được, không chấm ngữ điệu.</p><textarea id="say" lang="ja" aria-label="Câu bạn nói">${esc(X.txt||'')}</textarea><div class="row"><button class="alt" data-a="check">So với câu mẫu</button></div><p id="res" role="status"></p></div></details>`:''}`}
 function lesson(){const b=BAI[cur-1],T=[['nghe','Nghe'],['noi','Nói theo'],['vai','Đóng vai'],['dich','Dịch nói']];
  const head=`<div class="row bt"><a href="#home" style="min-height:44px;display:flex;align-items:center">Trang đầu</a><span class="soft">${KHOA[khoaCua(cur)].t}, tuần ${Math.ceil(cur/5)-MOC[khoaCua(cur)]/5}, ${b.lv}</span></div><div><p class="soft">Bài ${cur}. <span lang="ja">${esc(b.ja)}</span></p><h1 style="font-size:clamp(26px,5vw,36px)">${esc(b.vi)}</h1></div>`;
