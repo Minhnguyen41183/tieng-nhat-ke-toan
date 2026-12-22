@@ -35,7 +35,25 @@ textarea{font:18px/1.5 "Zen Kaku Gothic New",sans-serif;width:100%;min-height:84
 details{border-top:1px solid var(--line);padding-block:10px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details>div{display:grid;gap:12px;padding-bottom:8px}
 label.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px}label.ck input{width:20px;height:20px;accent-color:var(--field)}.gr{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:4px}
 </style></head><body><main id="app"></main><audio id="au" preload="auto"></audio><audio id="cl" preload="auto"></audio>
-<script src="bai.js"></script>
+<script src="bai.js?v=121"></script>
+<script>
+// Trình duyệt giữ bản cũ tới 10 phút: hỏi thẳng máy chủ, có bản mới thì tải lại (chỉ khi đang ở trang danh sách).
+(()=>{
+  if(!location.hostname.endsWith('github.io')&&!window.THU_BAN_MOI)return;
+  const so=t=>(t.match(/bai\.js\?v=(\d+)/)||[])[1],nay=so(document.querySelector('script[src^="bai.js"]').src);
+  const xem=async()=>{
+    if(location.hash)return;
+    try{
+      const moi=so(await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text());
+      if(!moi||+moi<=+nay||sessionStorage.getItem('ban-moi')===moi||location.hash)return;
+      sessionStorage.setItem('ban-moi',moi);
+      await fetch(location.href,{cache:'reload'});
+      location.reload();
+    }catch(e){}
+  };
+  xem();document.addEventListener('visibilitychange',()=>{if(!document.hidden)xem()});
+})();
+</script>
 <script>{
 const $=q=>document.querySelector(q),app=$('#app'),au=$('#au'),cl=$('#cl'),N=BAI.length;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
